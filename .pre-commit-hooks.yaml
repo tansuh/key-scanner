@@ -1,0 +1,8 @@
+- id: key-scanner
+  name: key-scanner
+  description: Block commits that contain API keys or passwords
+  entry: key-scanner.py
+  language: script
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]
