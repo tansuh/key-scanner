@@ -1,0 +1,8 @@
+name: key-scanner
+description: Fail when a pull request or push contains leaked API keys
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      # -I stops Python from importing modules planted in the scanned repository.
+      run: python3 -I "$GITHUB_ACTION_PATH/key-scanner.py" ci
